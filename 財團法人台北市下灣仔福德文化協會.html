@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>財團法人台北市下灣仔福德文化協會 收據</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif; background: #f5f5f0; color: #1a1a1a; min-height: 100vh; padding: 2rem 1rem 4rem; }
+
+.form-wrap { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 16px; border: 1px solid #e0ddd6; padding: 2rem 2rem 3rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+
+.org-header { text-align: center; padding-bottom: 1.25rem; border-bottom: 1px solid #e8e5de; margin-bottom: 1.5rem; }
+.seal-ring { width: 64px; height: 64px; border-radius: 50%; border: 3px solid #c0392b; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.75rem; color: #c0392b; font-size: 24px; font-weight: 600; }
+.org-name { font-size: 18px; font-weight: 600; color: #1a1a1a; line-height: 1.5; margin-bottom: 0.2rem; }
+.org-subtitle { font-size: 13px; color: #888; letter-spacing: 0.1em; }
+.receipt-no { display: inline-flex; align-items: center; gap: 6px; margin-top: 0.6rem; font-size: 13px; font-weight: 600; color: #c0392b; border: 1px solid #e8a49a; background: #fff5f4; padding: 3px 12px; border-radius: 999px; }
+
+.org-contact-bar { display: flex; align-items: flex-start; justify-content: center; gap: 28px; margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid #e8e5de; flex-wrap: wrap; }
+.contact-item { display: flex; align-items: flex-start; gap: 7px; font-size: 12px; color: #666; line-height: 1.6; }
+.contact-item svg { flex-shrink: 0; margin-top: 2px; color: #c0392b; }
+
+.section-label { font-size: 11px; font-weight: 600; color: #aaa; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; margin-top: 1.75rem; padding-bottom: 0.4rem; border-bottom: 1px solid #e8e5de; }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.field-full { margin-bottom: 12px; }
+.field-group { display: flex; flex-direction: column; gap: 5px; }
+.field-label { font-size: 12px; color: #666; font-weight: 500; }
+.field-label .required { color: #c0392b; margin-left: 2px; }
+
+input[type="text"], input[type="number"], input[type="tel"], textarea {
+  font-family: inherit; font-size: 15px; color: #1a1a1a;
+  background: #fff; border: 1px solid #ddd;
+  border-radius: 8px; padding: 9px 12px; width: 100%;
+  outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+  -webkit-appearance: none;
+}
+input:focus, textarea:focus { border-color: #c0392b; box-shadow: 0 0 0 3px rgba(192,57,43,0.1); }
+textarea { min-height: 72px; resize: vertical; }
+
+.address-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 2fr 1fr; gap: 8px; margin-bottom: 4px; }
+.addr-col { display: flex; flex-direction: column; gap: 4px; }
+.address-label { font-size: 11px; color: #aaa; text-align: center; margin-top: 2px; }
+
+.amount-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 12px; }
+.amount-unit-col { display: flex; flex-direction: column; gap: 4px; }
+.unit-label { font-size: 11px; color: #aaa; text-align: center; }
+
+.amount-display { background: #f9f8f5; border: 1px solid #e8e5de; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.amt-label { font-size: 13px; color: #888; }
+.amt-value { font-size: 24px; font-weight: 600; color: #1a1a1a; flex: 1; }
+.amt-unit { font-size: 13px; color: #aaa; }
+
+.chips-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.chip { display: flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd; background: #fff; cursor: pointer; font-size: 14px; color: #555; font-family: inherit; transition: all 0.15s; user-select: none; }
+.chip:hover { border-color: #c0392b; color: #c0392b; }
+.chip.selected { border-color: #c0392b; background: #fff5f4; color: #c0392b; font-weight: 500; }
+
+.purpose-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.purpose-chip { padding: 8px 16px; border-radius: 8px; border: 1px solid #ddd; background: #fff; cursor: pointer; font-size: 14px; color: #555; font-family: inherit; transition: all 0.15s; user-select: none; }
+.purpose-chip:hover { border-color: #c0392b; color: #c0392b; }
+.purpose-chip.selected { border-color: #c0392b; background: #fff5f4; color: #c0392b; font-weight: 500; }
+
+.purpose-extra { display: none; margin-top: 8px; }
+.purpose-extra.visible { display: block; }
+
+.date-row { display: flex; justify-content: flex-end; gap: 12px; margin-bottom: 1.25rem; }
+.date-field { display: flex; flex-direction: column; gap: 5px; width: 96px; }
+
+.staff-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+
+.submit-area { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #e8e5de; }
+.btn-submit { width: 100%; padding: 15px; background: #c0392b; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; font-family: inherit; letter-spacing: 0.05em; transition: background 0.15s; }
+.btn-submit:hover { background: #a93226; }
+.btn-submit:disabled { background: #ccc; cursor: not-allowed; }
+.btn-reset { width: 100%; padding: 10px; background: transparent; color: #aaa; border: none; font-size: 14px; cursor: pointer; font-family: inherit; margin-top: 8px; }
+.btn-reset:hover { color: #666; }
+
+/* 送出狀態提示 */
+.sending-bar { display: none; align-items: center; justify-content: center; gap: 10px; padding: 14px; background: #fff8e1; border: 1px solid #ffe082; border-radius: 8px; margin-top: 1rem; font-size: 14px; color: #795548; }
+.sending-bar.visible { display: flex; }
+.spinner { width: 18px; height: 18px; border: 2px solid #ffe082; border-top-color: #795548; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.success-banner { display: none; background: #eafaf1; border: 1px solid #a9dfbf; border-radius: 12px; padding: 1.5rem; text-align: center; margin-top: 1rem; }
+.success-banner.visible { display: block; }
+.success-banner h3 { font-size: 18px; color: #27ae60; margin-bottom: 0.5rem; }
+.success-banner p { font-size: 14px; color: #555; line-height: 1.7; }
+
+.error-banner { display: none; background: #fdf2f2; border: 1px solid #f5c6c6; border-radius: 12px; padding: 1.25rem; text-align: center; margin-top: 1rem; }
+.error-banner.visible { display: block; }
+.error-banner p { font-size: 14px; color: #c0392b; }
+
+.receipt-preview { display: none; margin-top: 1.5rem; background: #f9f8f5; border: 1px solid #e8e5de; border-radius: 12px; padding: 1.25rem; }
+.receipt-preview.visible { display: block; }
+.rp-title { font-size: 13px; font-weight: 600; margin-bottom: 12px; color: #1a1a1a; }
+.rp-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #e8e5de; line-height: 1.5; }
+.rp-row:last-child { border-bottom: none; }
+.rp-key { color: #888; font-size: 13px; }
+.rp-val { color: #1a1a1a; font-weight: 500; font-size: 13px; text-align: right; max-width: 65%; }
+
+.print-btn { display: none; margin-top: 1rem; width: 100%; padding: 10px; background: #fff; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; color: #555; cursor: pointer; font-family: inherit; }
+.print-btn.visible { display: block; }
+.print-btn:hover { border-color: #999; }
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .form-wrap { box-shadow: none; border: none; padding: 0; }
+  .btn-submit, .btn-reset, .print-btn, .submit-area, .sending-bar { display: none !important; }
+  .receipt-preview { display: block !important; border: 1px solid #ccc; }
+}
+
+@media (max-width: 600px) {
+  .field-row { grid-template-columns: 1fr; }
+  .staff-row { grid-template-columns: 1fr; }
+  .address-grid { grid-template-columns: 1fr 1fr; }
+  .form-wrap { padding: 1.25rem 1rem 2rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="form-wrap">
+
+  <div class="org-header">
+    <div class="seal-ring">福</div>
+    <div class="org-name">財團法人台北市下灣仔福德文化協會</div>
+    <div class="org-subtitle">收　　據</div>
+    <div class="receipt-no">No. <span id="receiptNum">005365</span></div>
+    <div class="org-contact-bar">
+      <div class="contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>11490 台北市內湖區民權東路<br>6 段 180 巷 42 弄 1 號</span>
+      </div>
+      <div class="contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17.5z"/></svg>
+        <span>02-27961786</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="date-row">
+    <div class="date-field">
+      <div class="field-label">年</div>
+      <input type="text" id="year" placeholder="114" maxlength="3" inputmode="numeric" style="text-align:center">
+    </div>
+    <div class="date-field">
+      <div class="field-label">月</div>
+      <input type="text" id="month" placeholder="06" maxlength="2" inputmode="numeric" style="text-align:center">
+    </div>
+    <div class="date-field">
+      <div class="field-label">日</div>
+      <input type="text" id="day" placeholder="01" maxlength="2" inputmode="numeric" style="text-align:center">
+    </div>
+  </div>
+
+  <div class="section-label">捐款人資料</div>
+
+  <div class="field-row">
+    <div class="field-group">
+      <div class="field-label">姓名 <span class="required">*</span></div>
+      <input type="text" id="donorName" placeholder="請輸入捐款人姓名">
+    </div>
+    <div class="field-group">
+      <div class="field-label">聯絡電話</div>
+      <input type="tel" id="phone" placeholder="0912-345-678" inputmode="tel">
+    </div>
+  </div>
+
+  <div class="field-full">
+    <div class="field-label" style="margin-bottom:8px">地址</div>
+    <div class="address-grid">
+      <div class="addr-col">
+        <input type="text" id="addrCounty" placeholder="縣市" style="text-align:center">
+        <div class="address-label">縣市</div>
+      </div>
+      <div class="addr-col">
+        <input type="text" id="addrDistrict" placeholder="區鄉鎮" style="text-align:center">
+        <div class="address-label">區鄉鎮</div>
+      </div>
+      <div class="addr-col">
+        <input type="text" id="addrRoad" placeholder="路(街)" style="text-align:center">
+        <div class="address-label">路(街)</div>
+      </div>
+      <div class="addr-col">
+        <input type="text" id="addrDetail" placeholder="段、巷、弄、號">
+        <div class="address-label">段 巷 弄 號</div>
+      </div>
+      <div class="addr-col">
+        <input type="text" id="addrFloor" placeholder="樓" style="text-align:center">
+        <div class="address-label">樓</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">捐款金額（新台幣）</div>
+
+  <div class="amount-row">
+    <div class="amount-unit-col">
+      <input type="number" id="wan" placeholder="0" min="0" inputmode="numeric" style="text-align:center">
+      <div class="unit-label">萬</div>
+    </div>
+    <div class="amount-unit-col">
+      <input type="number" id="qian" placeholder="0" min="0" max="9" inputmode="numeric" style="text-align:center">
+      <div class="unit-label">仟</div>
+    </div>
+    <div class="amount-unit-col">
+      <input type="number" id="bai" placeholder="0" min="0" max="9" inputmode="numeric" style="text-align:center">
+      <div class="unit-label">佰</div>
+    </div>
+    <div class="amount-unit-col">
+      <input type="number" id="shi" placeholder="0" min="0" max="9" inputmode="numeric" style="text-align:center">
+      <div class="unit-label">拾</div>
+    </div>
+    <div class="amount-unit-col">
+      <input type="number" id="ge" placeholder="0" min="0" max="9" inputmode="numeric" style="text-align:center">
+      <div class="unit-label">元</div>
+    </div>
+  </div>
+
+  <div class="amount-display">
+    <span class="amt-label">合計</span>
+    <span class="amt-value" id="totalDisplay">NT$ 0</span>
+    <span class="amt-unit">元正</span>
+  </div>
+
+  <div class="section-label">支付方式</div>
+  <div class="chips-wrap">
+    <button type="button" class="chip" data-pay="cash" onclick="selectPay(this)">💵 現金</button>
+    <button type="button" class="chip" data-pay="transfer" onclick="selectPay(this)">🏦 匯款</button>
+    <button type="button" class="chip" data-pay="goods" onclick="selectPay(this)">📦 實物</button>
+  </div>
+
+  <div class="section-label">捐款用途</div>
+  <div class="purpose-wrap">
+    <button type="button" class="purpose-chip" data-purpose="restricted" onclick="selectPurpose(this)">捐贈（限用於指定項目）</button>
+    <button type="button" class="purpose-chip" data-purpose="general" onclick="selectPurpose(this)">捐贈（會務發展）</button>
+    <button type="button" class="purpose-chip" data-purpose="other" onclick="selectPurpose(this)">其他</button>
+  </div>
+
+  <div class="purpose-extra" id="restrictedExtra">
+    <div class="field-group">
+      <div class="field-label">指定用途說明</div>
+      <input type="text" id="restrictedNote" placeholder="請說明限用於…">
+    </div>
+  </div>
+  <div class="purpose-extra" id="otherExtra">
+    <div class="field-group">
+      <div class="field-label">其他說明</div>
+      <input type="text" id="otherNote" placeholder="請說明">
+    </div>
+  </div>
+
+  <div class="section-label">承辦人員</div>
+  <div class="staff-row">
+    <div class="field-group">
+      <div class="field-label">理事長</div>
+      <input type="text" id="chairman" placeholder="簽名">
+    </div>
+    <div class="field-group">
+      <div class="field-label">總幹事</div>
+      <input type="text" id="secretary" placeholder="簽名">
+    </div>
+    <div class="field-group">
+      <div class="field-label">經辦人</div>
+      <input type="text" id="handler" placeholder="簽名">
+    </div>
+  </div>
+
+  <div class="field-group" style="margin-bottom:12px">
+    <div class="field-label">備註</div>
+    <textarea id="remarks" placeholder="其他備註事項…"></textarea>
+  </div>
+
+  <div class="submit-area">
+    <button type="button" class="btn-submit" id="submitBtn" onclick="submitForm()">✓ 確認送出建立收據</button>
+    <button type="button" class="btn-reset" onclick="resetForm()">重新填寫</button>
+  </div>
+
+  <div class="sending-bar" id="sendingBar">
+    <div class="spinner"></div>
+    資料傳送中，請稍候…
+  </div>
+
+  <div class="success-banner" id="successBanner">
+    <h3>✓ 收據已成功建立！</h3>
+    <p>資料已自動記錄至 Google 試算表<br>並已寄送通知信給管理員。</p>
+  </div>
+
+  <div class="error-banner" id="errorBanner">
+    <p>⚠️ 送出失敗，請檢查網路連線後再試一次。</p>
+  </div>
+
+  <div class="receipt-preview" id="receiptPreview"></div>
+  <button type="button" class="print-btn" id="printBtn" onclick="window.print()">🖨️ 列印收據</button>
+
+</div>
+
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzYQYWntMQunHmwt48m6rxVqIon72E-kgfW22roNrjDrH_T27WglzXCxYFBE6yRfDrH/exec';
+
+let selectedPay = '';
+let selectedPurpose = '';
+let receiptCounter = 5365;
+
+// 自動填入今天日期（民國）
+const today = new Date();
+document.getElementById('year').value = today.getFullYear() - 1911;
+document.getElementById('month').value = String(today.getMonth()+1).padStart(2,'0');
+document.getElementById('day').value = String(today.getDate()).padStart(2,'0');
+
+// 金額自動加總
+function calcTotal() {
+  const w = parseInt(document.getElementById('wan').value)||0;
+  const q = parseInt(document.getElementById('qian').value)||0;
+  const b = parseInt(document.getElementById('bai').value)||0;
+  const s = parseInt(document.getElementById('shi').value)||0;
+  const g = parseInt(document.getElementById('ge').value)||0;
+  const total = w*10000 + q*1000 + b*100 + s*10 + g;
+  document.getElementById('totalDisplay').textContent = 'NT$ ' + total.toLocaleString();
+  return total;
+}
+['wan','qian','bai','shi','ge'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calcTotal);
+});
+
+function selectPay(el) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPay = el.dataset.pay;
+}
+
+function selectPurpose(el) {
+  document.querySelectorAll('.purpose-chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPurpose = el.dataset.purpose;
+  document.getElementById('restrictedExtra').classList.toggle('visible', selectedPurpose === 'restricted');
+  document.getElementById('otherExtra').classList.toggle('visible', selectedPurpose === 'other');
+}
+
+function payLabel(p) { return {cash:'現金', transfer:'匯款', goods:'實物'}[p] || '—'; }
+
+function purposeLabel(p) {
+  if (p === 'restricted') return '捐贈（限用於：' + (document.getElementById('restrictedNote').value || '—') + '）';
+  if (p === 'general') return '捐贈（會務發展）';
+  if (p === 'other') return '其他：' + (document.getElementById('otherNote').value || '—');
+  return '—';
+}
+
+function submitForm() {
+  // 驗證姓名
+  const name = document.getElementById('donorName').value.trim();
+  if (!name) {
+    document.getElementById('donorName').focus();
+    document.getElementById('donorName').style.borderColor = '#c0392b';
+    return;
+  }
+
+  const yr = document.getElementById('year').value;
+  const mo = document.getElementById('month').value;
+  const dy = document.getElementById('day').value;
+
+  const addrParts = [
+    document.getElementById('addrCounty').value,
+    document.getElementById('addrDistrict').value,
+    document.getElementById('addrRoad').value,
+    document.getElementById('addrDetail').value,
+    document.getElementById('addrFloor').value ? document.getElementById('addrFloor').value+'樓' : ''
+  ].filter(Boolean);
+
+  const total = calcTotal();
+  const receiptNo = 'No. ' + String(receiptCounter).padStart(6,'0');
+
+  const payload = {
+    receiptNo: receiptNo,
+    date: '民國 ' + yr + ' 年 ' + mo + ' 月 ' + dy + ' 日',
+    name: name,
+    phone: document.getElementById('phone').value || '',
+    address: addrParts.join(''),
+    amount: total,
+    payMethod: payLabel(selectedPay),
+    purpose: purposeLabel(selectedPurpose),
+    chairman: document.getElementById('chairman').value || '',
+    secretary: document.getElementById('secretary').value || '',
+    handler: document.getElementById('handler').value || '',
+    remarks: document.getElementById('remarks').value || ''
+  };
+
+  // UI：送出中狀態
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('sendingBar').classList.add('visible');
+  document.getElementById('successBanner').classList.remove('visible');
+  document.getElementById('errorBanner').classList.remove('visible');
+
+  // 送出到 Google Apps Script
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    // no-cors 模式下無法讀取回應，送出即視為成功
+    onSuccess(payload, receiptNo);
+  })
+  .catch(() => {
+    document.getElementById('sendingBar').classList.remove('visible');
+    document.getElementById('errorBanner').classList.add('visible');
+    document.getElementById('submitBtn').disabled = false;
+  });
+}
+
+function onSuccess(payload, receiptNo) {
+  document.getElementById('sendingBar').classList.remove('visible');
+  document.getElementById('successBanner').classList.add('visible');
+
+  // 顯示收據摘要
+  const rows = [
+    ['收據編號', receiptNo],
+    ['日期', payload.date],
+    ['捐款人', payload.name + ' 君'],
+    ['地址', payload.address || '—'],
+    ['電話', payload.phone || '—'],
+    ['金額', 'NT$ ' + Number(payload.amount).toLocaleString() + ' 元正'],
+    ['支付方式', payload.payMethod],
+    ['捐款用途', payload.purpose],
+    ['理事長', payload.chairman || '—'],
+    ['總幹事', payload.secretary || '—'],
+    ['經辦人', payload.handler || '—'],
+  ];
+  if (payload.remarks) rows.push(['備註', payload.remarks]);
+
+  const preview = document.getElementById('receiptPreview');
+  preview.innerHTML = '<div class="rp-title">收據摘要 — 財團法人台北市下灣仔福德文化協會</div>' +
+    rows.map(([k,v]) => '<div class="rp-row"><span class="rp-key">'+k+'</span><span class="rp-val">'+v+'</span></div>').join('');
+  preview.classList.add('visible');
+  document.getElementById('printBtn').classList.add('visible');
+
+  // 收據號碼遞增
+  document.getElementById('receiptNum').textContent = String(++receiptCounter).padStart(6,'0');
+  document.getElementById('submitBtn').disabled = false;
+  preview.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function resetForm() {
+  document.querySelectorAll('input[type=text], input[type=number], input[type=tel], textarea').forEach(el => {
+    el.value = ''; el.style.borderColor = '';
+  });
+  document.getElementById('totalDisplay').textContent = 'NT$ 0';
+  document.querySelectorAll('.chip, .purpose-chip').forEach(c => c.classList.remove('selected'));
+  document.getElementById('restrictedExtra').classList.remove('visible');
+  document.getElementById('otherExtra').classList.remove('visible');
+  document.getElementById('successBanner').classList.remove('visible');
+  document.getElementById('errorBanner').classList.remove('visible');
+  document.getElementById('receiptPreview').classList.remove('visible');
+  document.getElementById('printBtn').classList.remove('visible');
+  selectedPay = ''; selectedPurpose = '';
+  const t = new Date();
+  document.getElementById('year').value = t.getFullYear()-1911;
+  document.getElementById('month').value = String(t.getMonth()+1).padStart(2,'0');
+  document.getElementById('day').value = String(t.getDate()).padStart(2,'0');
+}
+</script>
+</body>
+</html>
